@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Référentiel Technique | Architecture UI/UX</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+        :root {
+            --bg-body: #ffffff;
+            --bg-sidebar: #f8fafc;
+            --primary: #020617;
+            --secondary: #2563eb;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --accent-bg: #f1f5f9;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            line-height: 1.8;
+        }
+        .sidebar {
+            width: 300px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            height: 100vh;
+            position: fixed;
+            padding: 2.5rem 2rem;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+            margin-bottom: 2rem;
+            font-weight: 800;
+        }
+
+        .nav-group { margin-bottom: 2.5rem; }
+        .nav-group-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .nav-link {
+            display: block;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 10px 0;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        .content {
+            margin-left: 300px;
+            padding: 5rem 8rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        header { 
+            margin-bottom: 5rem; 
+            border-bottom: 2px solid var(--primary); 
+            padding-bottom: 2rem; 
+        }
+        
+        h1 { 
+            font-size: 3.2rem; 
+            color: var(--primary); 
+            margin: 0; 
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        
+        .version { 
+            font-family: 'Fira+Code', monospace; 
+            color: var(--secondary); 
+            font-size: 0.85rem; 
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        section { margin-bottom: 6rem; }
+
+        h2.section-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        h3 { 
+            color: var(--primary); 
+            margin-top: 3rem; 
+            font-size: 1.4rem; 
+            font-weight: 600;
+        }
+
+        p { margin-bottom: 1.5rem; text-align: justify; font-size: 1.1rem; }
+
+        .callout {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--secondary);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-radius: 4px;
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .grid-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        code {
+            font-family: 'Fira+Code', monospace;
+            background: var(--accent-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #e11d48;
+        }
+
+        footer {
+            margin-top: 10rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        @media (max-width: 1100px) {
+            .sidebar { display: none; }
+            .content { margin-left: 0; padding: 3rem 2rem; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>Rapport Technique</h2>
+        
+        <div class="nav-group">
+            <div class="nav-group-title">Introduction</div>
+            <a href="#vision" class="nav-link">Vision & Objectifs</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-group-title">Design System</div>
+            <a href="#desktop" class="nav-link">Architecture Web</a>
+            <a href="#mobile" class="nav-link">Ergonomie Mobile</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-group-title">Ingénierie</div>
+            <a href="#performance" class="nav-link">Performance & Rendu</a>
+            <a href="#access" class="nav-link">Accessibilité & Éthique</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-group-title">Finalisation</div>
+            <a href="#conclusion" class="nav-link">Synthèse Générale</a>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header>
+            <span class="version">PUBLICATION TECHNIQUE // FÉVRIER 2026</span>
+            <h1>Architecture des Interfaces Web & Mobile</h1>
+        </header>
+
+        <section id="vision">
+            <h2 class="section-title">01. Vision Stratégique</h2>
+            <p>Ce document détaille les principes d'ingénierie logicielle appliqués au développement d'interfaces modernes. L'enjeu majeur est de transformer des flux de données complexes en informations actionnables de manière fluide et intuitive.</p>
+            <div class="callout">
+                <strong>Principe directeur :</strong> L'interface utilisateur est un outil cognitif. Elle doit agir comme un médiateur entre la donnée brute et l'expertise de l'utilisateur, minimisant le bruit visuel pour maximiser la clarté.
+            </div>
+            <p>Cette recherche s'articule autour de la dualité entre la précision des navigateurs Web et la réactivité des terminaux Mobiles, en respectant les standards internationaux d'ergonomie.</p>
+        </section>
+
+        <section id="desktop">
+            <h2 class="section-title">02. Ingénierie Web UI</h2>
+            <p>Sur ordinateur, l'architecture UI exploite la surface d'affichage pour offrir une vue panoramique et structurée des données.</p>
+            
+            <h3>2.1. Maîtrise de la Charge Cognitive (Loi de Hick)</h3>
+            <p>En application de la <strong>Loi de Hick</strong>, nous préconisons la fragmentation des données en modules logiques. Cette approche permet une absorption sélective de l'information. L'utilisateur peut traiter chaque indicateur séparément avant de synthétiser une vision d'ensemble.</p>
+            
+            <h3>2.2. Hiérarchie Visuelle et Profondeur</h3>
+            <p>L'usage du flou d'arrière-plan permet de hiérarchiser les fenêtres d'information sans rompre le contexte global. Cette technique de calques visuels évite la perte de repères lors des transitions d'états dans l'application.</p>
+        </section>
+
+        <section id="mobile">
+            <h2 class="section-title">03. Ergonomie & Physiologie Mobile</h2>
+            <p>Le terminal mobile impose des contraintes physiques strictes. L'interface doit être conçue en fonction de la biomécanique de la main humaine.</p>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <h4 style="color:var(--secondary);margin-top:0;">Optimisation du Pouce</h4>
+                    <p>90% des interactions doivent être situées dans le tiers inférieur de l'appareil. Cette disposition réduit la fatigue musculaire et permet une utilisation efficace à une seule main.</p>
+                </div>
+                <div class="grid-item">
+                    <h4 style="color:var(--secondary);margin-top:0;">Loi de Fitts</h4>
+                    <p>Conformément à la Loi de Fitts, chaque bouton doit posséder une surface active de <code>48x48px</code> minimum pour éliminer les erreurs de saisie sur écran tactile.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="performance">
+            <h2 class="section-title">04. Performance et Expérience Utilisateur</h2>
+            <p>La rapidité de rendu est un critère de confort psychologique essentiel.</p>
+            <h3>4.1. Skeleton Screens</h3>
+            <p>Pour réduire la perception du temps d'attente lors des appels serveurs, nous utilisons des structures de chargement simulant les données finales. Cette méthode maintient l'engagement visuel là où une icône tournante provoquerait une sensation de blocage.</p>
+            
+            <h3>4.2. Rendu Adaptatif (Responsive Architecture)</h3>
+            <p>L'usage des grilles fluides (Fluid Grids) assure que l'architecture ne se brise jamais. La transition entre le format paysage et portrait est gérée de manière dynamique, préservant la hiérarchie des données.</p>
+        </section>
+
+        <section id="access">
+            <h2 class="section-title">05. Accessibilité et Éthique Numérique</h2>
+            <p>Le développement respecte les directives <strong>WCAG 2.1</strong> pour une inclusion totale.</p>
+            <div class="callout">
+                <strong>Accessibilité visuelle :</strong> Un ratio de contraste élevé (7:1) est maintenu sur tous les éléments textuels, garantissant une lecture aisée même en conditions de forte luminosité.
+            </div>
+            <p>L'utilisation d'une sémantique HTML5 rigoureuse permet aux outils d'assistance de naviguer de manière structurée dans l'information.</p>
+        </section>
+
+        <section id="conclusion">
+            <h2 class="section-title">06. Conclusion</h2>
+            <p>Cette documentation synthétise une approche rigoureuse de l'interface numérique. En fusionnant psychologie cognitive et ingénierie logicielle, nous définissons un standard de robustesse et d'efficacité pour les interfaces modernes.</p>
+        </section>
+
+        <footer>
+            © 2026 - Référentiel Technique Architecture UI/UX
+        </footer>
+    </main>
+
+</body>
+</html>
